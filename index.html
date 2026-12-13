@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e13">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' wss://*.trycloudflare.com ws://127.0.0.1:* ws://localhost:*; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Hub OS · 在线游玩</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="player.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ic-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="ic-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="ic-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="ic-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M9 15h6"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="ic-go" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="ic-pad" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 5q0 4-3 3l-4-3H9l-4 3q-3 1-3-3l1-5q1-5 4-5Z M6 11h4m-2-2v4m7-1h.1m2.9-2h.1"/></symbol>
+</svg>
+<main id="player">
+<header>
+ <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><strong>Hub OS</strong></div>
+ <div class="net" role="status"><i></i><span id="status">等待连接</span><small id="latency"></small></div>
+ <div class="tools">
+ <button type="button" id="sound" title="打开声音" aria-label="打开声音" aria-pressed="false"><svg><use href="#ic-off"/></svg></button>
+ <button type="button" id="controls" title="触屏按键" aria-label="触屏按键"><svg><use href="#ic-pad"/></svg></button>
+ <button type="button" id="help" title="操作说明" aria-label="操作说明"><svg><use href="#ic-help"/></svg></button>
+ <button type="button" id="full" title="全屏" aria-label="全屏"><svg><use href="#ic-full"/></svg></button>
+ </div>
+</header>
+<section class="stage" aria-label="游戏窗口">
+ <div class="screen">
+ <canvas width="240" height="160" aria-label="Hub OS 实时游戏画面" tabindex="0"></canvas>
+ <div id="cover">
+  <div id="panel">
+   <div class="sprite" aria-hidden="true"><svg viewBox="0 0 74 42" shape-rendering="crispEdges"><path fill="currentColor" d="M8 3h18v4h22V3h18v4h4v8h4v22h-4v4H57v-4h-5v-5H22v5h-5v4H4v-4H0V15h4V7h4z"/><path d="M14 12h6v6h6v6h-6v6h-6v-6H8v-6h6zm38 9h6v6h-6zm8-7h6v6h-6zM32 24h10v3H32z" fill="#0c2122"/></svg></div>
+   <h1>连接游戏</h1>
+   <p id="note">粘贴主机提供的专属链接，连接 Hub OS。</p>
+   <form><input id="access" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="专属链接或连接码" placeholder="专属链接或连接码" maxlength="240" required><button type="submit" aria-label="连接游戏"><svg><use href="#ic-go"/></svg></button></form>
+   <button id="retry" type="button" hidden>重新连接</button>
+  </div>
+ </div>
+ </div>
+</section>
+<footer>
+ <div class="tips"><span><kbd>WASD</kbd> 移动</span><span><kbd>Z</kbd> 确认</span><span><kbd>X</kbd> 返回</span><span><kbd>F</kbd> 特殊</span><span><kbd>Enter</kbd> 菜单</span></div>
+ <a href="https://hub-os.itch.io/hub-os" target="_blank" rel="noreferrer noopener">Hub OS ↗</a>
+</footer>
+<aside id="pad" aria-label="触屏按键">
+ <div class="left hand">
+  <button data-bit="8" class="shoulder">L</button>
+  <div class="dpad"><button data-bit="0" aria-label="上">▲</button><button data-bit="2" aria-label="左">◀</button><button data-bit="3" aria-label="右">▶</button><button data-bit="1" aria-label="下">▼</button></div>
+ </div>
+ <div class="mid hand"><button data-bit="7">START</button><button data-bit="10">MAP</button></div>
+ <div class="right hand">
+  <button data-bit="9" class="shoulder">R</button>
+  <div class="action"><button data-bit="6" aria-label="特殊">F</button><button data-bit="4" aria-label="确认">A</button><button data-bit="5" aria-label="返回">B</button><button data-bit="11" aria-label="切换方向">Y</button></div>
+ </div>
+</aside>
+<dialog>
+ <div class="title"><h2>操作说明</h2><button aria-label="关闭"><svg><use href="#ic-close"/></svg></button></div>
+ <p>进入主菜单后，选 <b>Sim</b> 开始练习战。选 <b>Jack-In</b> 查看联机服务器。</p>
+ <dl>
+ <dt>移动</dt><dd>WASD / 方向键</dd>
+ <dt>确认 · 使用卡片</dt><dd>Z / J / 空格</dd>
+ <dt>返回 · 奔跑 · 射击</dt><dd>X / K / Shift</dd>
+ <dt>特殊动作</dt><dd>F</dd>
+ <dt>左、右肩键</dt><dd>Q / E</dd>
+ <dt>菜单 · 暂停</dt><dd>Enter</dd>
+ <dt>地图 · 转身</dt><dd>M / R</dd>
+ </dl>
+ <p>触屏操作时，A 确认，B 返回。选完卡片后移到 OK，再按确认。</p>
+</dialog>
+</main>
+</body>
+</html>
