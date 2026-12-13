@@ -91,7 +91,8 @@ function connect(){
      const value=await proof(session.key,data.nonce);
      if(sock===connection)post({proof:value});
     }else if(data.status==='loading'){
-     display('loading','正在启动 Hub OS','正在等待第一帧画面…');
+     display('loading','正在启动 Hub OS','首次加载可能需要几十秒，请保持页面开启。');
+     clearTimeout(timer);timer=setTimeout(()=>{if(connection===sock&&!live)retry(0)},60000);
      clearInterval(beat);lastPong=Date.now();
      const tick=()=>{
       if(Date.now()-lastPong>12000)return retry(0);
@@ -113,6 +114,7 @@ function connect(){
    if(kind===2){if(sound&&live)playSamples(e.data);return}
    if(kind!==1)return;
    post('ack');
+   if(!live && e.data.byteLength<120)return;
    const sequence=++order;
    const blob=new Blob([new Uint8Array(e.data,1)],{type:'image/webp'});
    const bitmap=await createImageBitmap(blob);
@@ -145,7 +147,7 @@ function icon(button,name,nameCN) {
 }
 $('#sound').onclick=async function(){
  if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});volume=audio.createGain();volume.connect(audio.destination)}
- await audio.resume();sound=!sound;scheduled=0;volume.gain.value=sound?.85:0;
+ await audio.resume();sound=!sound;scheduled=0;volume.gain.value=sound ? .85 : 0;
  post(sound?'sound':'mute');icon(this,sound?'audio':'off',sound?'关闭声音':'打开声音');this.setAttribute('aria-pressed',sound);this.blur();
 };
 function playSamples(raw){
